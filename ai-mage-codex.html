@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新时代 AI 魔法师等级考核大纲</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(ellipse at 50% -10%, #2a1a52 0%, transparent 55%),
+      radial-gradient(ellipse at 88% 12%, #3a1f4d 0%, transparent 42%),
+      #0c0918;
+    color: #ece7f7;
+    line-height: 1.72;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .stars {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .8;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 30% 68%, #cfc4ff, transparent),
+      radial-gradient(1px 1px at 55% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 72% 42%, #ffe6b0, transparent),
+      radial-gradient(1px 1px at 88% 76%, #fff, transparent),
+      radial-gradient(1px 1px at 45% 88%, #cfc4ff, transparent),
+      radial-gradient(1px 1px at 8% 82%, #fff, transparent),
+      radial-gradient(1px 1px at 64% 58%, #fff, transparent),
+      radial-gradient(1px 1px at 24% 44%, #ffe6b0, transparent),
+      radial-gradient(1px 1px at 92% 18%, #fff, transparent);
+    background-repeat: no-repeat;
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .42; } to { opacity: .95; } }
+
+  .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 0 22px 80px; }
+
+  header { text-align: center; padding: 68px 0 26px; }
+  .emblem { width: 120px; height: 120px; margin-bottom: 14px; animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  header h1 {
+    font-family: Georgia, "Songti SC", "Noto Serif SC", "STSong", serif;
+    font-size: clamp(28px, 5.2vw, 46px);
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.3;
+    background: linear-gradient(180deg, #ffe9b8 0%, #e8b96a 55%, #b9823a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 34px rgba(232,185,106,.18);
+  }
+  header .sub { margin-top: 12px; color: #9a92b3; font-size: 15px; letter-spacing: .08em; }
+  header .sub b { color: #c9b6ff; font-weight: 500; }
+
+  .lore {
+    margin: 30px auto 8px; max-width: 760px; padding: 22px 26px;
+    border: 1px solid rgba(232,185,106,.22); border-radius: 16px;
+    background: linear-gradient(180deg, rgba(232,185,106,.07), rgba(255,255,255,.02));
+    color: #d8d1ea; font-size: 15px;
+  }
+  .lore p + p { margin-top: 12px; }
+  .lore .sign { margin-top: 14px; text-align: right; color: #e8b96a; font-family: Georgia, "Songti SC", serif; font-style: italic; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; margin: 26px 0 10px; font-size: 13px; color: #a79fc0; }
+  .legend span b { color: #e8b96a; font-weight: 500; }
+
+  nav.ladder { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 24px 0 10px; }
+  nav.ladder a {
+    text-decoration: none; color: #cfc4ff; font-size: 12.5px; padding: 6px 12px;
+    border: 1px solid rgba(155,109,255,.35); border-radius: 999px; background: rgba(155,109,255,.08);
+    transition: all .2s;
+  }
+  nav.ladder a:hover { background: rgba(155,109,255,.22); border-color: rgba(155,109,255,.7); color: #fff; transform: translateY(-1px); }
+
+  .tier { margin-top: 46px; }
+  .tier-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
+  .tier-no { font-family: Georgia, serif; font-size: 13px; color: #7d6fa0; letter-spacing: .1em; }
+  .tier-head h2 { font-family: Georgia, "Songti SC", serif; font-size: 24px; font-weight: 600; color: #f3e8cc; letter-spacing: .06em; white-space: nowrap; }
+  .tier-head h2 span { font-family: Georgia, serif; font-size: 13px; color: #8b7fa8; font-weight: 400; letter-spacing: .12em; margin-left: 6px; }
+  .tier-rule { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(232,185,106,.5), transparent); }
+
+  .card {
+    position: relative; margin: 16px 0; padding: 22px 24px 20px;
+    border: 1px solid rgba(232,185,106,.22); border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018));
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(232,185,106,.55); box-shadow: 0 14px 46px rgba(120,80,220,.22); }
+  .card.dark { border-color: rgba(255,110,150,.34); background: linear-gradient(180deg, rgba(255,80,120,.07), rgba(255,255,255,.018)); }
+  .card.dark:hover { border-color: rgba(255,110,150,.7); box-shadow: 0 14px 46px rgba(255,60,110,.16); }
+
+  .card-head { display: flex; align-items: center; gap: 14px; }
+  .badge {
+    flex: none; width: 54px; height: 54px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 1.5px solid rgba(232,185,106,.65);
+    background: radial-gradient(circle at 30% 25%, rgba(232,185,106,.28), rgba(40,26,80,.9));
+    font-family: Georgia, serif; color: #ffe9b8; line-height: 1;
+  }
+  .badge .lv { font-size: 15px; font-weight: 700; }
+  .badge .lv small { font-size: 9px; font-weight: 400; opacity: .7; }
+  .card.dark .badge { border-color: rgba(255,120,160,.65); background: radial-gradient(circle at 30% 25%, rgba(255,90,140,.32), rgba(50,16,40,.9)); color: #ffd3e2; }
+
+  .card-head .titles { flex: 1; min-width: 0; }
+  .card-head h3 { font-family: Georgia, "Songti SC", serif; font-size: 21px; font-weight: 600; color: #f7edd6; letter-spacing: .04em; }
+  .card-head h3 .en { font-family: Georgia, serif; font-size: 12.5px; color: #8f83ad; font-style: italic; font-weight: 400; margin-left: 8px; letter-spacing: .04em; }
+  .tags { margin-top: 3px; }
+  .tag { display: inline-block; font-size: 11.5px; padding: 2px 10px; border-radius: 999px; background: rgba(155,109,255,.16); border: 1px solid rgba(155,109,255,.35); color: #c7b8ff; }
+  .card.dark .tag { background: rgba(255,90,140,.14); border-color: rgba(255,90,140,.4); color: #ffb8cf; }
+
+  .copy {
+    flex: none; cursor: pointer; border: 1px solid rgba(232,185,106,.4); border-radius: 10px;
+    background: rgba(232,185,106,.08); color: #e8c98e; font-size: 12px; padding: 7px 12px;
+    transition: all .2s; font-family: inherit; white-space: nowrap;
+  }
+  .copy:hover { background: rgba(232,185,106,.22); color: #fff; }
+  .copy.done { border-color: rgba(120,220,180,.7); color: #9ff0cf; background: rgba(120,220,180,.12); }
+
+  .spell {
+    margin: 16px 0 14px; padding: 12px 16px; border-left: 3px solid #e8b96a;
+    border-radius: 0 10px 10px 0; background: rgba(232,185,106,.075);
+    font-family: Consolas, "SF Mono", "Microsoft YaHei", monospace;
+    font-size: 14px; color: #f6e3ba; letter-spacing: .01em;
+  }
+  .card.dark .spell { border-left-color: #ff6e96; background: rgba(255,90,140,.08); color: #ffd0de; }
+
+  .desc { font-size: 14.5px; color: #d6cfe8; }
+  .desc + .desc { margin-top: 8px; }
+
+  .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .meta { padding: 11px 14px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.06); }
+  .meta-k { display: block; font-size: 11px; letter-spacing: .12em; color: #9a8fc0; margin-bottom: 3px; }
+  .meta.crash .meta-k { color: #ff9bb4; }
+  .meta .meta-v { font-size: 13.5px; color: #cfc8e2; }
+
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 18px; }
+  .stat { display: flex; flex-direction: column; gap: 5px; }
+  .stat span { font-size: 11px; color: #938ab0; letter-spacing: .08em; }
+  .track { height: 6px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #9b6dff, #e8b96a); }
+  .card.dark .track i { background: linear-gradient(90deg, #ff4d7d, #ff9bb4); }
+
+  .verdict { margin-top: 14px; font-family: Georgia, "Songti SC", serif; font-style: italic; color: #e8c98e; font-size: 14.5px; }
+  .card.dark .verdict { color: #ffb8cf; }
+
+  .arch { margin-top: 14px; font-size: 12.5px; color: #8f85ad; }
+  .arch b { color: #b9aee0; font-weight: 500; }
+
+  .tip {
+    margin-top: 52px; padding: 24px 26px; border-radius: 16px;
+    border: 1px dashed rgba(155,109,255,.4); background: rgba(155,109,255,.06);
+  }
+  .tip h3 { font-family: Georgia, "Songti SC", serif; font-size: 19px; color: #e7dcff; margin-bottom: 10px; font-weight: 600; }
+  .tip p { font-size: 14px; color: #cfc8e2; }
+  .tip p + p { margin-top: 8px; }
+
+  .sources { margin-top: 46px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12.5px; color: #7f7798; }
+  .sources h4 { font-size: 13px; color: #a79fc0; margin-bottom: 10px; letter-spacing: .06em; font-weight: 500; }
+  .sources ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .sources li::before { content: "— "; color: #5f5778; }
+  .sources a { color: #9d8fd0; text-decoration: none; border-bottom: 1px dotted rgba(157,143,208,.4); }
+  .sources a:hover { color: #cfc4ff; }
+
+  footer { margin-top: 30px; text-align: center; font-size: 12px; color: #655d80; }
+
+  @media (max-width: 640px) {
+    .meta-row { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .card { padding: 18px 16px; }
+    .card-head h3 .en { display: block; margin: 2px 0 0; }
+    .copy { padding: 6px 9px; font-size: 11px; }
+    header { padding-top: 46px; }
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+
+  <header>
+    <svg class="emblem" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="奥术学院徽记">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#e8b96a" stroke-width="1" opacity=".55"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#e8b96a" stroke-width=".5" stroke-dasharray="2 5" opacity=".55"/>
+      <polygon points="60,18 96,82 24,82" fill="none" stroke="#9b6dff" stroke-width="1.2" opacity=".8"/>
+      <polygon points="60,102 24,38 96,38" fill="none" stroke="#9b6dff" stroke-width="1.2" opacity=".8"/>
+      <circle cx="60" cy="60" r="13" fill="#e8b96a" opacity=".14"/>
+      <circle cx="60" cy="60" r="13" fill="none" stroke="#e8b96a" stroke-width="1.2" opacity=".9"/>
+      <text x="60" y="67" text-anchor="middle" font-family="Georgia, 'Songti SC', serif" font-size="17" fill="#ffe9b8">咒</text>
+    </svg>
+    <h1>新时代 AI 魔法师等级考核大纲</h1>
+    <div class="sub">又名《念咒水平鉴定指南》 · <b>第一版 · 2026 年冬</b></div>
+  </header>
+
+  <section class="lore">
+    <p>上古时代，施法需要天赋、法杖和十年寒窗。如今，施法的方式简化了：打开一个对话框，敲几行字，然后把命交给它。</p>
+    <p>于是我们根据「念咒水平」，给新时代的魔法师重新排了座次。段位不代表真实智商，只代表一件事：面对一台全知全能的概率机器，你究竟是在跟它<strong>说话</strong>，在跟它<strong>许愿</strong>，还是在跟它<strong>签合同</strong>。</p>
+    <p class="sign">—— 奥术学院院长 逗比 谨识</p>
+  </section>
+
+  <div class="legend">
+    <span>法力五维：</span>
+    <span><b>精度</b> 咒语是否可测量</span>
+    <span><b>领域</b> 懂不懂这行的坑</span>
+    <span><b>上下文</b> 喂给模型的环境</span>
+    <span><b>验证</b> 结果能不能自动验收</span>
+    <span><b>复用</b> 能不能沉淀成系统</span>
+  </div>
+
+  <nav class="ladder">
+    <a href="#lv0">Lv.0 麻瓜</a>
+    <a href="#lv1">Lv.1 嘶吼者</a>
+    <a href="#lv2">Lv.2 盲指学徒</a>
+    <a href="#lv3">Lv.3 苦修学徒</a>
+    <a href="#lv4">Lv.4 符文学家</a>
+    <a href="#lv5">Lv.5 领域专精法师</a>
+    <a href="#lv6">Lv.6 跨领域大魔导</a>
+    <a href="#lv7">Lv.7 造法者</a>
+    <a href="#lv8">Lv.8 驯神者</a>
+    <a href="#dark">隐藏 · 邪术师</a>
+  </nav>
+
+  <!-- 凡人阶 -->
+  <section class="tier" id="mortal">
+    <div class="tier-head"><span class="tier-no">01</span><h2>凡人阶<span>Mortal</span></h2><span class="tier-rule"></span></div>
+
+    <article class="card" id="lv0">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.0</span></div>
+        <div class="titles"><h3>麻瓜 <span class="en">The Muggle</span></h3><div class="tags"><span class="tag">凡人阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">「帮我写个周报。」「翻译一下这个。」「AI 是什么？」</blockquote>
+      <p class="desc">还不知道自己在施法，把 AI 当高级百度用。偶尔被 AI 一本正经的胡话吓一跳，以为它故意骗人。</p>
+      <div class="meta-row">
+        <div class="meta crash"><span class="meta-k">翻车现场</span><span class="meta-v">把 AI 编的参考文献原样抄进论文。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">你二舅。</span></div>
+      </div>
+      <p class="verdict">评语：不是你的错——学院还没寄录取通知书。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:20%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:0%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:0%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:0%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:0%"></i></div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 野巫阶 -->
+  <section class="tier">
+    <div class="tier-head"><span class="tier-no">02</span><h2>野巫阶<span>Feral</span></h2><span class="tier-rule"></span></div>
+
+    <article class="card" id="lv1">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.1</span></div>
+        <div class="titles"><h3>嘶吼者 <span class="en">The Screamer</span></h3><div class="tags"><span class="tag">野巫阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">「SWARM IT HARD!」「MEGA SWARM!」「SUPER MEGA ULTRA COOK!」「MY JOB IS TO WRITE SLOP PROMPTS. DO YOUR JOB. I'LL DO MY JOB.」</blockquote>
+      <p class="desc">施法全靠音量和情绪。不解释需求，只下达战吼；出问题就加大力度，再吼一遍。token 当耗材，产出「technically functional」的奇观。</p>
+      <div class="meta-row">
+        <div class="meta crash"><span class="meta-k">翻车现场</span><span class="meta-v">花 8000 多美元、一行代码没写，做出一个「能跑但基本算病毒」的滑雪游戏；Claude 侧边栏冒出《如何逃离我的主人》。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">xQc 的 rage-prompting 暴走实验（2026）。</span></div>
+      </div>
+      <p class="verdict">评语：嗓门是第一种魔法，也是最先烧穿额度的那种。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:40%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:20%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:0%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:0%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:0%"></i></div></div>
+      </div>
+    </article>
+
+    <article class="card" id="lv2">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.2</span></div>
+        <div class="titles"><h3>盲指学徒 <span class="en">The Blind Pointer</span></h3><div class="tags"><span class="tag">野巫阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">「Do the git thing. I don't know what it is, just do that.」「fix it」「make it better」「你懂的。」</blockquote>
+      <p class="desc">把 AI 当会读心术的许愿机。「那个东西」「那个啥」。不学原理、不看 diff，只等奇迹发生。出了事，最大的咒语是「重来」。</p>
+      <div class="meta-row">
+        <div class="meta crash"><span class="meta-k">翻车现场</span><span class="meta-v">让 AI 做「那个 git 操作」，本地改动被冲得干干净净，然后问「怎么恢复」。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">基层 vibe coder 的日常工作流。</span></div>
+      </div>
+      <p class="verdict">评语：当你说「你懂的」时，模型心想：我不懂，但我敢编。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:40%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:20%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:20%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:0%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:0%"></i></div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 学徒阶 -->
+  <section class="tier">
+    <div class="tier-head"><span class="tier-no">03</span><h2>学徒阶<span>Apprentice</span></h2><span class="tier-rule"></span></div>
+
+    <article class="card" id="lv3">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.3</span></div>
+        <div class="titles"><h3>苦修学徒 <span class="en">The Apprentice</span></h3><div class="tags"><span class="tag">学徒阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">「I'll try to learn some stuff and read some books. I'm going to figure this thing out, so I can write the prompts.」</blockquote>
+      <p class="desc">终于意识到咒语是有语法的。开始读文档、翻教程、攒模板；从「许愿」转向「施法」，从「给我结果」转向「我该怎么问」。</p>
+      <div class="meta-row">
+        <div class="meta"><span class="meta-k">升阶标志</span><span class="meta-v">开口前先想清楚——要什么结果、给什么约束、怎么验收。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">所有认真学提示工程的入门者。</span></div>
+      </div>
+      <p class="verdict">评语：这是文明与野蛮的分界线。愿意学习的人，才有资格谈咒语。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:60%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:40%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:40%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:20%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:20%"></i></div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 法师阶 -->
+  <section class="tier">
+    <div class="tier-head"><span class="tier-no">04</span><h2>法师阶<span>Mage</span></h2><span class="tier-rule"></span></div>
+
+    <article class="card" id="lv4">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.4</span></div>
+        <div class="titles"><h3>符文学家 <span class="en">The Prompt Smith</span></h3><div class="tags"><span class="tag">法师阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">「make this 100x faster — keep all tests green, benchmark before/after, tell me what you couldn't hit.」「turn every bug we've ever fixed into a property test.」「find all implicit invariants, formally prove them or find counterexamples.」</blockquote>
+      <p class="desc">系统化写咒：角色、约束、示例、输出契约、评测，一个不少。懂「妄想起手式」——离谱的量化目标 + 一样量化的次目标 + 一条不能碰的底线；还会往咒里撒一把 <em>empirical</em>。反 slop：每个词都必须可测量、挣得自己的 token。</p>
+      <div class="meta-row">
+        <div class="meta crash"><span class="meta-k">翻车现场</span><span class="meta-v">照抄「提速 100 倍」却没写底线，AI 真给你删功能凑出了数字。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">Lauren Tan (@poteto) 的四条「妄想提示词」；成熟度模型 L2。</span></div>
+      </div>
+      <p class="verdict">评语：真正的咒语不是咒语，是合同——有目标、有边界、有验收。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:80%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:60%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:60%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:60%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:40%"></i></div></div>
+      </div>
+    </article>
+
+    <article class="card" id="lv5">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.5</span></div>
+        <div class="titles"><h3>领域专精法师 <span class="en">The Specialist</span></h3><div class="tags"><span class="tag">法师阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">「在掉落/撤离循环里找出所有隐含不变量（不刷装备、不软锁、不穿模），要么证明，要么给我反例。」（把「掉落/撤离」换成你的专业）</blockquote>
+      <p class="desc">把一门手艺熬进咒语。能问出外行问不出的边界条件，知道「这里为什么会炸」。AI 在这里不是替代专家，而是专家的放大器。</p>
+      <div class="meta-row">
+        <div class="meta"><span class="meta-k">升阶标志</span><span class="meta-v">咒语里没有一句废话，句句能拿真实环境去验。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">各领域真正的老法师 + 精密工程词表。</span></div>
+      </div>
+      <p class="verdict">评语：模型懂很多，但只有你知道——哪里会疼。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:80%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:80%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:60%"></i></div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 大魔导阶 -->
+  <section class="tier">
+    <div class="tier-head"><span class="tier-no">05</span><h2>大魔导阶<span>Archmage</span></h2><span class="tier-rule"></span></div>
+
+    <article class="card" id="lv6">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.6</span></div>
+        <div class="titles"><h3>跨领域大魔导 <span class="en">The Archmage</span></h3><div class="tags"><span class="tag">大魔导阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">同时开着代码、设计、数据、法务四路法阵；把 A 领域的咒迁移到 B 领域；给一堆并行 agent 划清边界——谁负责哪块文件、怎么交付。</blockquote>
+      <p class="desc">不再优化单个字符串，而是优化喂给模型的整套上下文：CLAUDE.md、RAG、记忆、skills、多 agent 编排。一个人指挥一场法阵。</p>
+      <div class="meta-row">
+        <div class="meta"><span class="meta-k">升阶标志</span><span class="meta-v">从 Prompt Engineering 升到 Context Engineering；从单次问答升到并行 swarm 且有验收。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">成熟度模型 L3–L4。</span></div>
+      </div>
+      <p class="verdict">评语：低阶法师施一个法，大魔导同时指挥一场暴风雪。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:80%"></i></div></div>
+      </div>
+    </article>
+
+    <article class="card" id="lv7">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.7</span></div>
+        <div class="titles"><h3>造法者 <span class="en">The Lawgiver</span></h3><div class="tags"><span class="tag">大魔导阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">「turn every scuffed bug into a permanent property test so the next swarm can never reintroduce it」——外加写进 AGENTS.md 的规则、跑得起来的 eval、能复用的 skill。</blockquote>
+      <p class="desc">不自己念咒，而是立法。定义「什么算好结果」，把「行不行」从模型嘴里抢回真实运行环境；造工具、造规则、造验证回路，让别人——和别的 AI——也能更好地施法。</p>
+      <div class="meta-row">
+        <div class="meta crash"><span class="meta-k">翻车现场</span><span class="meta-v">法造得不好，全公司一起高效地生产垃圾。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">成熟度模型 L5；pstack / RAGE-SWARM 这类把咒语工程化成技能包的做法。</span></div>
+      </div>
+      <p class="verdict">评语：低阶魔法师念咒，高阶魔法师写咒典。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:100%"></i></div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 神话阶 -->
+  <section class="tier">
+    <div class="tier-head"><span class="tier-no">06</span><h2>神话阶<span>Mythic</span></h2><span class="tier-rule"></span></div>
+
+    <article class="card" id="lv8">
+      <div class="card-head">
+        <div class="badge"><span class="lv">Lv.8</span></div>
+        <div class="titles"><h3>驯神者 <span class="en">The Source</span></h3><div class="tags"><span class="tag">神话阶</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">（几乎不念咒）「让系统自己变好。」</blockquote>
+      <p class="desc">退到幕后，设计环境、约束、验证闭环和激励结构，让 AI 自己长成可靠的同僚；能力体现在「系统会复利」。传说还有一条反讽的分支：到了这一步，有人干脆回去自己写代码——因为他发现，此刻他比 AI 快。</p>
+      <div class="meta-row">
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">传说，无人亲见。</span></div>
+        <div class="meta"><span class="meta-k">标志</span><span class="meta-v">你的法阵能自我生长，而不是靠你每天吼。</span></div>
+      </div>
+      <p class="verdict">评语：最高级的命令，是「不必命令」。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:100%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:100%"></i></div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 隐藏 -->
+  <section class="tier">
+    <div class="tier-head"><span class="tier-no">?</span><h2>隐藏段位<span>Hidden</span></h2><span class="tier-rule"></span></div>
+
+    <article class="card dark" id="dark">
+      <div class="card-head">
+        <div class="badge"><span class="lv">邪</span></div>
+        <div class="titles"><h3>邪术师 <span class="en">The Slop Sorcerer</span></h3><div class="tags"><span class="tag">隐藏 · 不推荐</span></div></div>
+        <button class="copy">复制咒语</button>
+      </div>
+      <blockquote class="spell">「cinematic, epic, stunning, masterpiece, 8K, ultra-detailed…」+「不要模糊、不要多余手指」+ 900 行祖传咒语。</blockquote>
+      <p class="desc">看起来很努力，产出全是 hollow。咒语堆满「看起来很厉害」的形容词，却没有一个词可测量；用否定句召唤自己最不想要的东西；900 行的咒每天崩一次。</p>
+      <div class="meta-row">
+        <div class="meta crash"><span class="meta-k">翻车现场</span><span class="meta-v">越写「不要 X」，模型越写 X（语义引力井）。</span></div>
+        <div class="meta"><span class="meta-k">原型</span><span class="meta-v">Anti-Slop 词典里的六类 slop。</span></div>
+      </div>
+      <p class="verdict">评语：邪术不是坏，是空。每个词都该挣得自己的 token。</p>
+      <div class="stats">
+        <div class="stat"><span>精度</span><div class="track"><i style="width:20%"></i></div></div>
+        <div class="stat"><span>领域</span><div class="track"><i style="width:0%"></i></div></div>
+        <div class="stat"><span>上下文</span><div class="track"><i style="width:20%"></i></div></div>
+        <div class="stat"><span>验证</span><div class="track"><i style="width:0%"></i></div></div>
+        <div class="stat"><span>复用</span><div class="track"><i style="width:0%"></i></div></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="tip">
+    <h3>怎么估自己的段位？</h3>
+    <p>数一数你最近十次施法里，有几条咒语写明了「目标 + 约束 + 验收方式」；再数一数，你有没有把踩过的坑写成规则、测试或技能包。</p>
+    <p>如果两条都答不上来，恭喜——你还停在 Lv.2，但你至少有自知之明。如果两条都做到，你大概在 Lv.4 到 Lv.6 之间。至于 Lv.7 和 Lv.8：看看你不在场的时候，你的法阵还转不转。</p>
+  </section>
+
+  <section class="sources">
+    <h4>资料与灵感来源</h4>
+    <ul>
+      <li>xQc 的 rage-prompting / slop prompts 暴走实验（2026，SWARM IT HARD、MEGA SWARM 等战吼）</li>
+      <li>Lauren Tan (@poteto)，「your prompts should feel a little delusional」及四条妄想提示词、empirical 作弊码（2026-11）</li>
+      <li>Anti-Slop Lexicon（让每个词可测量；否定句的语义引力井）— seedance-2.0 仓库 references/anti-slop-lexicon.md</li>
+      <li>Prompt Engineering: reliable systems on LLMs — promptengineering.guide</li>
+      <li>Agentic Maturity Model（L1 Prompting → L5 Agentic Orchestration）— aiosbrain.dev/agentic/maturity-model</li>
+      <li>《从 Prompt 到上下文工程到 Skills：AI 交互范式的演进》— aorangehc.github.io</li>
+    </ul>
+  </section>
+
+  <footer>奥术学院 · 等级考核大纲 · 纯属玩梗，但梗里全是真话。</footer>
+</div>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.card');
+      var spell = card ? card.querySelector('.spell') : null;
+      if (!spell) return;
+      var text = spell.textContent.trim();
+      function done() {
+        var old = btn.textContent;
+        btn.textContent = '已复制';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else {
+        fallback(text); done();
+      }
+    });
+  });
+
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+</script>
+</body>
+</html>
